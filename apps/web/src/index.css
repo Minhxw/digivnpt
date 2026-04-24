@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-variant-numeric: tabular-nums;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 217 50% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 217 50% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 217 50% 10%;
+    --primary: 217 100% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 217 100% 20%;
+    --muted: 217 20% 90%;
+    --muted-foreground: 217 20% 40%;
+    --accent: 217 100% 90%;
+    --accent-foreground: 217 100% 20%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 20% 90%;
+    --input: 217 20% 90%;
+    --ring: 217 100% 40%;
+    --radius: 0.5rem;
+    
+    /* Compact Spacing Tokens */
+    --gap-sm: 0.35rem;
+    --gap-md: 0.65rem;
+    --gap-lg: 1rem;
+    --gap-xl: 1.5rem;
+    --pad-sm: 0.5rem;
+    --pad-md: 1rem;
+    --pad-lg: 1.5rem;
+    --pad-xl: 2.5rem;
+    --margin-sm: 0.5rem;
+    --margin-md: 1rem;
+    --margin-lg: 2rem;
+
+    /* Pricing specific tokens */
+    --pricing-savings: 142 71% 45%;
+    --pricing-savings-foreground: 0 0% 100%;
+    --pricing-highlight: 38 92% 50%;
+    --pricing-highlight-foreground: 217 50% 10%;
+    --price-color: 217 100% 50%;
+
+    /* Brand Colors */
+    --zalo-blue: 209 100% 50%; /* HSL equivalent of #0084FF */
+  }
+
+  .dark {
+    --background: 217 50% 5%;
+    --foreground: 0 0% 95%;
+    --card: 217 50% 8%;
+    --card-foreground: 0 0% 95%;
+    --popover: 217 50% 8%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 217 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 30% 15%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 217 20% 20%;
+    --muted-foreground: 217 20% 70%;
+    --accent: 217 40% 20%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 30% 20%;
+    --input: 217 30% 20%;
+    --ring: 217 100% 50%;
+    
+    /* Pricing specific tokens */
+    --pricing-savings: 142 60% 40%;
+    --pricing-savings-foreground: 0 0% 100%;
+    --pricing-highlight: 38 90% 55%;
+    --pricing-highlight-foreground: 217 50% 10%;
+    --price-color: 217 100% 50%;
+
+    /* Brand Colors */
+    --zalo-blue: 209 100% 50%;
+  }
+}
+
+@layer utilities {
+  /* Restored original responsive typography utilities */
+  .text-fluid-h1 {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight;
+  }
+  .text-fluid-h2 {
+    @apply text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug tracking-tight;
+  }
+  .text-fluid-body {
+    @apply text-base sm:text-lg leading-relaxed;
+  }
+  
+  /* Mobile-optimized touch targets */
+  .touch-target {
+    @apply min-h-[36px] min-w-[36px];
+  }
+
+  /* Pricing specific utilities */
+  .pricing-card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
+  }
+  
+  .price-transition {
+    @apply transition-all duration-300 ease-in-out;
+  }
+  
+  /* Task 1 & 2: Custom price highlight utility (reduced by 20%) */
+  .price-highlight {
+    font-weight: 700;
+    color: hsl(var(--price-color));
+    font-size: 1.2rem; /* Reduced from 1.5rem */
+    line-height: 1.2;
+  }
+  
+  @media (min-width: 640px) {
+    .price-highlight {
+      font-size: 1.4rem; /* Reduced from 1.75rem */
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .price-highlight {
+      font-size: 1.6rem; /* Reduced from 2rem */
+    }
+  }
+
+  /* Info Page Text Scaling (increases text sizes by 30%) */
+  .info-page-text .text-\[10px\] { font-size: calc(0.625rem * 1.3); line-height: calc(0.75rem * 1.3); }
+  .info-page-text .text-\[11px\] { font-size: calc(0.6875rem * 1.3); line-height: calc(0.875rem * 1.3); }
+  .info-page-text .text-xs { font-size: calc(0.75rem * 1.3); line-height: calc(1rem * 1.3); }
+  .info-page-text .text-sm { font-size: calc(0.875rem * 1.3); line-height: calc(1.25rem * 1.3); }
+  .info-page-text .text-base { font-size: calc(1rem * 1.3); line-height: calc(1.5rem * 1.3); }
+  .info-page-text .text-lg { font-size: calc(1.125rem * 1.3); line-height: calc(1.75rem * 1.3); }
+  .info-page-text .text-xl { font-size: calc(1.25rem * 1.3); line-height: calc(1.75rem * 1.3); }
+  .info-page-text .text-2xl { font-size: calc(1.5rem * 1.3); line-height: calc(2rem * 1.3); }
+  .info-page-text .text-3xl { font-size: calc(1.875rem * 1.3); line-height: calc(2.25rem * 1.3); }
+  .info-page-text .text-4xl { font-size: calc(2.25rem * 1.3); line-height: calc(2.5rem * 1.3); }
+  .info-page-text .text-5xl { font-size: calc(3rem * 1.3); line-height: 1; }
+
+  /* Scale fluid classes specifically for info pages */
+  .info-page-text .text-fluid-body { font-size: calc(1rem * 1.3); }
+  .info-page-text .text-fluid-h2 { font-size: calc(1.5rem * 1.3); }
+  .info-page-text .text-fluid-h1 { font-size: calc(2.25rem * 1.3); }
+
+  @media (min-width: 640px) {
+    .info-page-text .text-fluid-body { font-size: calc(1.125rem * 1.3); }
+    .info-page-text .text-fluid-h2 { font-size: calc(1.875rem * 1.3); }
+    .info-page-text .text-fluid-h1 { font-size: calc(3rem * 1.3); }
+    .info-page-text .sm\:text-xs { font-size: calc(0.75rem * 1.3); line-height: calc(1rem * 1.3); }
+    .info-page-text .sm\:text-sm { font-size: calc(0.875rem * 1.3); line-height: calc(1.25rem * 1.3); }
+    .info-page-text .sm\:text-base { font-size: calc(1rem * 1.3); line-height: calc(1.5rem * 1.3); }
+    .info-page-text .sm\:text-lg { font-size: calc(1.125rem * 1.3); line-height: calc(1.75rem * 1.3); }
+    .info-page-text .sm\:text-xl { font-size: calc(1.25rem * 1.3); line-height: calc(1.75rem * 1.3); }
+    .info-page-text .sm\:text-2xl { font-size: calc(1.5rem * 1.3); line-height: calc(2rem * 1.3); }
+    .info-page-text .sm\:text-3xl { font-size: calc(1.875rem * 1.3); line-height: calc(2.25rem * 1.3); }
+  }
+
+  @media (min-width: 1024px) {
+    .info-page-text .text-fluid-h2 { font-size: calc(2.25rem * 1.3); }
+    .info-page-text .text-fluid-h1 { font-size: calc(3.75rem * 1.3); }
+    .info-page-text .lg\:text-3xl { font-size: calc(1.875rem * 1.3); line-height: calc(2.25rem * 1.3); }
+    .info-page-text .lg\:text-4xl { font-size: calc(2.25rem * 1.3); line-height: calc(2.5rem * 1.3); }
+  }
+}
